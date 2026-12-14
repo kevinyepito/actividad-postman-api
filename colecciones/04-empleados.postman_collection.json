@@ -1,0 +1,251 @@
+{
+  "info": {
+    "name": "04 - Empleados",
+    "description": "Colección de pruebas CRUD para el recurso /empleados. Ejecutar con JSON Server activo en {baseUrl}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Listar todos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/empleados",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "empleados"
+          ]
+        },
+        "description": "Consulta todos los registros de empleados."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código de estado esperado: 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buscar por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/empleados/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "empleados",
+            "1"
+          ]
+        },
+        "description": "Consulta el registro cuyo ID es 1."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código de estado esperado: 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crear",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/empleados",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "empleados"
+          ]
+        },
+        "description": "Crea un registro nuevo con ID 4. Después, usa Listar todos o Buscar por ID para comprobarlo.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 4,\n  \"nombre\": \"Juan David Mesa\",\n  \"cargo\": \"Administrador\",\n  \"salario\": 4000000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código de estado esperado: 201', function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reemplazar",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/empleados/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "empleados",
+            "1"
+          ]
+        },
+        "description": "Reemplaza todos los campos editables del registro con ID 1.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"nombre\": \"Sofía Ramírez\",\n  \"cargo\": \"Líder de desarrollo\",\n  \"salario\": 5200000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código de estado esperado: 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actualizar parcialmente",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/empleados/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "empleados",
+            "1"
+          ]
+        },
+        "description": "Modifica únicamente el campo indicado y conserva los demás.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"salario\": 5500000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código de estado esperado: 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eliminar",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/empleados/4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "empleados",
+            "4"
+          ]
+        },
+        "description": "Elimina el registro de prueba creado mediante POST (ID 4). Después, verifica que ya no exista consultando /empleados/4."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código de estado esperado: 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
